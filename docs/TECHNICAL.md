@@ -59,3 +59,8 @@ File JSON nằm ngoài `public_html`, hỗ trợ các khóa:
 - Deploy thử (dry-run): `python scripts/deploy_joblink.py --deploy --dry-run`
 - Deploy thật lên `joblink.bpe.com.vn`: `python scripts/deploy_joblink.py --deploy --apply`
 - Nạp lại Google OAuth vào `joblink_data/config.json`: `python scripts/deploy_joblink.py --sync-oauth --apply`
+
+## 6. Bộ rule AI của project
+- `AGENTS.md` là nguồn rule duy nhất; `CLAUDE.md` chỉ nạp `@AGENTS.md`; `GEMINI.md` trỏ về `AGENTS.md` và tóm tắt quy chuẩn giao diện.
+- 08/12/2026: hợp nhất gói `JobLink-FINAL` (v6, chỉ tài liệu). Đã lấy: điều kiện nghiệp vụ riêng (phạm vi đối tác, hồ sơ theo phiên bản lúc nộp, điểm AI chỉ sơ bộ, tiền chống trùng), quy tắc migration/dữ liệu cá nhân/trạng thái UI, cách xử lý khi thiếu công cụ; thêm `docs/QA-QC.md` (ma trận QC-01…09 đã chỉnh cho dự án chưa có staging/CI) và `docs/SKILLS.md` (danh mục rút gọn). Đã bỏ: nhật ký mã `JL-YYYYMMDD-NN` + `CHANGELOG.md` cho mọi yêu cầu, khung mở đầu bằng emoji, phân vai đội lớn và phiếu GO/NO-GO.
+- **Chưa chốt:** gói FINAL mô tả stack đề xuất Next.js + FastAPI + PostgreSQL, khác code thật PHP 8.3 + SQLite. Rule hiện ghi xung đột và yêu cầu làm theo code thật cho tới khi người dùng quyết định.
