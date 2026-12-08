@@ -25,6 +25,7 @@
 | `server/dev.mjs` | Chạy local bằng PHP built-in server trên `php/` (xem mục 1) |
 | `server/build.mjs`, `server/worker.mjs`, `dist/` | Bản Worker cũ (ChatGPT Sites), không còn dùng |
 | `scripts/deploy_joblink.py` | Deploy cPanel UAPI (mặc định `--dry-run`; `--apply` để upload; `--sync-oauth` để nạp OAuth) |
+| `tests/php/` | Test tự động API PHP bằng `node:test` (không cần `npm install`): `harness.mjs` chạy `php -S` trên `php/` với SQLite tạm (`JOBLINK_DATA_DIR`) + cookie jar; `auth.test.mjs` (đăng ký, đăng nhập, rate limit, phiên, CSRF, token verify/reset, đổi mật khẩu), `rbac.test.mjs` (ma trận 4 vai trò, `/api/admin.php`, khóa/cấp quyền, IDOR `dossier.php`), `deals.test.mjs` (chào giá, chọn báo giá, các bước giao việc, mời ứng viên). Không nằm trong `php/` nên không bị deploy |
 | `docs/CODEX_HANDOFF.md` | Tài liệu bàn giao dự án và tóm tắt phiên trò chuyện từ Antigravity (`07/12/2026`) sang Codex |
 
 ## 3. Cơ sở dữ liệu (SQLite — ngoài `public_html`)
@@ -53,6 +54,8 @@ File JSON nằm ngoài `public_html`, hỗ trợ các khóa:
 - Chạy local (giống production): `node server/dev.mjs` → `http://127.0.0.1:8787`
 - Build lại bản PHP sau khi sửa `web/`: `node server/build_php.mjs`
 - Kiểm tra cú pháp JS: `node --check php/app.js`
+- Chạy test API PHP (cần PHP 8.3 CLI có `pdo_sqlite` trong PATH, hoặc đặt `PHP_BIN`; Node ≥ 22.5): `node --test "tests/php/*.test.mjs"` — chạy 1 file: `node --test tests/php/deals.test.mjs`. Thiếu PHP thì các suite tự `skip` kèm lý do.
+- Ghi chú hành vi đã khóa bằng test: phản hồi `POST register`/`login` trả `user: null` (cookie phiên chưa có trong cùng request) — frontend luôn gọi lại `loadState()` nên không ảnh hưởng; mọi tin đăng qua `job` đều là tin tự do (`free_cards`) nên `apply` luôn bị chuyển sang `bid`.
 - Deploy thử (dry-run): `python scripts/deploy_joblink.py --deploy --dry-run`
 - Deploy thật lên `joblink.bpe.com.vn`: `python scripts/deploy_joblink.py --deploy --apply`
 - Nạp lại Google OAuth vào `joblink_data/config.json`: `python scripts/deploy_joblink.py --sync-oauth --apply`
