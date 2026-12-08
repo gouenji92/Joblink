@@ -18,6 +18,7 @@ Rules ưu tiên cao nhất cho project `Joblink`. Mục tiêu: **ít token nhấ
   - `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`: Bộ rules và quy chuẩn thiết kế/kỹ thuật của project.
   - `docs/TECHNICAL.md`, `docs/CODEX_HANDOFF.md`: Tài liệu kỹ thuật sống (cập nhật sau mỗi lệnh có thay đổi) và tài liệu bàn giao phiên từ Antigravity sang Codex.
   - `php/`: Bản chạy production PHP 8.3 & PDO SQLite trên `https://joblink.bpe.com.vn`.
+  - `tests/php/`: Test tự động API PHP (`node:test` + `php -S` + SQLite tạm): đăng nhập, phân quyền, chọn báo giá. Chạy `node --test "tests/php/*.test.mjs"`.
   - `scripts/deploy_joblink.py`: Script deploy cPanel UAPI (mặc định `--dry-run`, `--apply` mới upload).
   - `.agents/skills/`: Bộ 24 skill chuẩn đồng bộ từ các project khác (bản copy, không sửa, không index).
 - **Bỏ qua, không đọc, không index:** `.agents/`, `node_modules/`, `graphify-out/cache/`, `dist/`, `*.zip`, `*.db`, `*.sqlite`.
