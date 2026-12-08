@@ -41,7 +41,7 @@ Rules ưu tiên cao nhất cho project `Joblink`, dùng chung cho mọi trợ l�
    - Không dùng `subagent-driven-development` / `dispatching-parallel-agents` trừ khi người dùng yêu cầu hoặc công việc thực sự độc lập.
    - Thiếu skill/công cụ trong môi trường hiện tại → làm bước tương đương bằng tay, nói rõ đó là "áp dụng nguyên tắc", không phải "đã chạy skill". Không nhận đã tạo file, chạy test hay deploy khi chỉ mới đề xuất.
 4. **Sửa code:** Thay đổi tối thiểu bằng `Edit`/`Write`, không refactor/đổi tên ngoài phạm vi. Bug: tái hiện + root cause 1 câu trước khi sửa, sửa ở nguồn gốc. Không dùng mock/dữ liệu giả trong code production (mock chỉ trong `tests/`).
-5. **Vừa phát triển vừa cập nhật tài liệu kỹ thuật sau mỗi lệnh:** Sau mỗi lệnh có thay đổi mã nguồn, CSDL, API, cấu hình hoặc deploy, bắt buộc cập nhật đồng bộ `docs/TECHNICAL.md` (và mục 0 của `AGENTS.md`/`CLAUDE.md` nếu đổi cấu trúc).
+5. **Vừa phát triển vừa cập nhật tài liệu kỹ thuật sau mỗi lệnh:** Sau mỗi lệnh có thay đổi mã nguồn, CSDL, API, cấu hình hoặc deploy, bắt buộc cập nhật đồng bộ `docs/TECHNICAL.md` (và mục 0 của `AGENTS.md` nếu đổi cấu trúc).
 6. **Dừng hỏi chỉ khi:** thao tác không hoàn tác được / production (xoá dữ liệu, SQL ghi DB production, deploy production) hoặc yêu cầu có ≥ 2 cách hiểu dẫn tới code khác nhau.
 
 ## 2. Quy tắc Deploy & An toàn
