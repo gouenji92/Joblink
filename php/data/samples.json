@@ -1,0 +1,69 @@
+{
+  "jobs": [
+    {
+      "id": "f1",
+      "title": "Lập trình dashboard vận hành",
+      "trade": "Công nghệ thông tin",
+      "mode": "Từ xa",
+      "unit": "dự án",
+      "place": "Toàn quốc",
+      "price": 18000000,
+      "desc": "Tích hợp API, dựng giao diện và bàn giao mã nguồn. Dự kiến 3 tuần."
+    },
+    {
+      "id": "f2",
+      "title": "Kế toán tổng hợp bán thời gian",
+      "trade": "Tài chính – Kế toán",
+      "mode": "Kết hợp",
+      "unit": "tháng",
+      "place": "TP.HCM",
+      "price": 9000000,
+      "desc": "Đối soát chứng từ, khóa sổ và lập báo cáo. Làm 2 buổi mỗi tuần."
+    },
+    {
+      "id": "f3",
+      "title": "Thiết kế nhận diện thương hiệu",
+      "trade": "Thiết kế – Sáng tạo",
+      "mode": "Từ xa",
+      "unit": "dự án",
+      "place": "Toàn quốc",
+      "price": 15000000,
+      "desc": "Thiết kế logo, bộ màu và hướng dẫn sử dụng. Bàn giao file gốc."
+    },
+    {
+      "id": "f4",
+      "title": "Tư vấn tối ưu quy trình sản xuất",
+      "trade": "Kỹ thuật – Sản xuất",
+      "mode": "Tại chỗ",
+      "unit": "ngày",
+      "place": "Đồng Nai",
+      "price": 2500000,
+      "desc": "Khảo sát dây chuyền và lập báo cáo cải tiến. Dự kiến 4 ngày."
+    },
+    {
+      "id": "f5",
+      "title": "Dạy tiếng Anh giao tiếp trực tuyến",
+      "trade": "Giáo dục – Đào tạo",
+      "mode": "Từ xa",
+      "unit": "giờ",
+      "place": "Toàn quốc",
+      "price": 350000,
+      "desc": "Dạy nhóm nhỏ theo giáo trình có sẵn. Hai buổi tối mỗi tuần."
+    },
+    {
+      "id": "f6",
+      "title": "Lập kế hoạch chiến dịch ra mắt sản phẩm",
+      "trade": "Marketing – Truyền thông",
+      "mode": "Kết hợp",
+      "unit": "dự án",
+      "place": "Hà Nội",
+      "price": 12000000,
+      "desc": "Nghiên cứu khách hàng, đề xuất thông điệp và lập kế hoạch kênh."
+    }
+  ],
+  "post": {
+    "id": "sample",
+    "title": "Anh chị tính thù lao theo giờ hay theo dự án?",
+    "body": "Mọi người thống nhất phạm vi bàn giao và số vòng chỉnh sửa với khách hàng như thế nào?"
+  }
+}
